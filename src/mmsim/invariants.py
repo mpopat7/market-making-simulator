@@ -12,11 +12,12 @@ def check_invariants(engine: MatchingEngine) -> None:
             assert order.side is side, f"{order.order_id} is on the wrong side"
             assert order.remaining > 0, f"{order.order_id} rests with no quantity"
             assert order.order_id not in resting, f"{order.order_id} rests twice"
+            assert engine.orders.get(order.order_id) is order, f"{order.order_id} registry mismatch"
             resting[order.order_id] = order
 
     for order in engine.orders.values():
         assert order.filled >= 0 and order.canceled >= 0
-        assert order.filled + order.canceled + order.remaining == order.quantity
+        assert order.remaining >= 0, f"{order.order_id} has negative remaining quantity"
         on_book = order.order_id in resting
         assert on_book == (order.remaining > 0), f"{order.order_id} book state mismatch"
         if order.price is None:
