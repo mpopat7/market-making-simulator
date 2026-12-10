@@ -2,7 +2,7 @@
 
 ## Starting point
 
-The repository currently contains planning files only. Begin with milestone 1; do not install a broad stack or build the later milestones in the first pass.
+The original milestones and experiment-v1 final evaluation are complete. This document retains their specification; current post-v1 work is recorded in [MAINTENANCE.md](MAINTENANCE.md). Do not restart milestone 1 or rerun final evaluation as routine maintenance.
 
 The first implementation should establish correct matching and understandable accounting. The research experiment follows once the engine can reproduce a small sequence exactly.
 
@@ -47,7 +47,7 @@ Choose the smallest Python package layout and test setup that support this miles
 
 ## Milestone 2: define the experiment before scoring it
 
-Status: drafted in [EXPERIMENT.md](EXPERIMENT.md), November 22, 2026; not yet frozen.
+Status: frozen as experiment-v1 on November 22, 2026 in [EXPERIMENT.md](EXPERIMENT.md). The final evaluation is recorded in [RESULTS.md](RESULTS.md).
 
 Write an experiment specification before comparing outcomes. Record the choices below as actual decisions, including why each choice is useful. They remain open at repository creation:
 
@@ -69,7 +69,7 @@ A fully specified synthetic queue has known positions. Queue uncertainty enters 
 
 ## Milestone 3: run a reproducible comparison
 
-Status: implemented November 22, 2026 (`world.py`, `agents.py`, `venues.py`, `experiment.py`, `report.py`). The development run is complete. Freezing and final evaluation are pending.
+Status: implemented November 22, 2026 (`world.py`, `agents.py`, `venues.py`, `experiment.py`, `report.py`). Development, freezing and final evaluation are complete; see [RESULTS.md](RESULTS.md).
 
 Implement the smallest generator, strategies, and execution comparisons needed by the frozen experiment specification. Start with zero delay to establish a baseline; add fees and explicit delay scenarios in a documented order.
 

@@ -11,7 +11,7 @@ of them. Fees do not change any decision, so they are applied in the report.
 """
 
 import argparse
-import json
+import hashlib
 import os
 import traceback
 from multiprocessing import Pool
@@ -19,6 +19,7 @@ from multiprocessing import Pool
 from .agents import STRATEGIES, Agent
 from .venues import MODELS, EngineVenue, VirtualVenue
 from .world import STEPS, WARMUP, Params, World
+from .run_record import SCHEMA, encode, manifest, validate_rows
 
 DELAYS = (0, 1, 5)
 
@@ -116,14 +117,28 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=os.cpu_count())
     args = parser.parse_args()
 
-    jobs = [(p, i, s, tuple(args.delays)) for p in args.p_jump for i in args.informed
-            for s in _seed_range(args.seeds)]
+    seeds = _seed_range(args.seeds)
+    declared = manifest(seeds=seeds, p_jump=args.p_jump, informed=args.informed, delays=args.delays,
+                        strategies=[s.name for s in STRATEGIES], models=MODELS,
+                        steps=STEPS, warmup=WARMUP)
+    jobs = [(p, i, s, tuple(args.delays)) for p in args.p_jump for i in args.informed for s in seeds]
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
-    with open(args.out, "w") as out, Pool(args.workers) as pool:
+    with open(args.out, "x") as out, Pool(args.workers) as pool:
+        digest = hashlib.sha256()
+        seen = []
+        header = encode(declared)
+        out.write(header)
+        digest.update(header.encode())
         for done, rows in enumerate(pool.imap_unordered(_job, jobs), start=1):
             for row in rows:
-                out.write(json.dumps(row) + "\n")
+                line = encode(row)
+                out.write(line)
+                digest.update(line.encode())
+                seen.append(row)
             print(f"\r{done}/{len(jobs)} seeds", end="", flush=True)
+        validate_rows(declared, seen)
+        out.write(encode(dict(question="completion", schema=SCHEMA,
+                              rows=len(seen), sha256=digest.hexdigest())))
     print()
 
 

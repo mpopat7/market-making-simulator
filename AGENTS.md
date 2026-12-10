@@ -2,9 +2,9 @@
 
 ## Resume work
 
-Read README.md for current status, docs/PLAN.md for the specification and next milestone, and docs/DESIGN.md for decisions and references. Update status as work completes.
+Read README.md for current status, docs/PLAN.md for milestones, docs/EXPERIMENT.md for the frozen v1 specification, and docs/DESIGN.md for decisions and references. Update status as work completes.
 
-The initial repository is planning-only. The next implementation session starts with milestone 1: the six-event matching sequence, a minimal Python engine, and meaningful correctness tests. Review the core with the user before proceeding to the experiment milestones. Keep the work collaborative and explain matching and accounting decisions as they arise.
+The matching engine and original experiment are complete. Final evaluation was recorded on November 22, 2026 under experiment-v1; do not restart milestone 1. Read docs/MAINTENANCE.md for post-v1 changes. Preserve the frozen specification and results, and declare any new experiment before scoring it. Keep new implementation work collaborative and review matching/accounting decisions with the user before expanding the experiment.
 
 ## Implementation and research
 
